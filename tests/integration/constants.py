@@ -19,4 +19,4 @@ SERVER_APP = "authentik-server"
 SERVER_CHANNEL = "latest/edge"
 
 CA_APP = "self-signed-certificates"
-CA_CHANNEL = "latest/stable"
+CA_CHANNEL = "1/stable"
