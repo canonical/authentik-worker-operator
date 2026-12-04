@@ -1,7 +1,8 @@
 # utils Specification
 
 ## Purpose
-TBD - created by archiving change authentik-worker-structural-alignment. Update Purpose after archive.
+
+Defines shared utility helpers used by the Authentik Worker charm for unit/container checks and configuration helpers.
 ## Requirements
 ### Requirement: utils module provides NOOP_CONDITIONS tuple
 The charm SHALL expose a `NOOP_CONDITIONS: tuple[Condition, ...]` in `src/utils.py` containing the ordered set of conditions that must all be true before a reconcile cycle can proceed. Each condition is a callable `(charm: AuthentikWorkerCharm) -> bool`.

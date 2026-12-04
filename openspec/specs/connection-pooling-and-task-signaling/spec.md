@@ -1,7 +1,8 @@
 # connection-pooling-and-task-signaling Specification
 
 ## Purpose
-TBD - created by archiving change worker-conn-pool-configs. Update Purpose after archive.
+
+Defines the PostgreSQL connection pooling and consumer listen-timeout configuration options for the Authentik Worker charm and their environment variable mappings.
 ## Requirements
 ### Requirement: Declare connection pooling and timeout configurations in Juju
 The `charmcraft.yaml` config section SHALL declare four new configuration options:
@@ -32,11 +33,7 @@ The `DEFAULT_WORKER_ENV` dictionary in `src/env_vars.py` SHALL define standard d
 - **THEN** `AUTHENTIK_WORKER__CONSUMER_LISTEN_TIMEOUT` equals `"30"`
 
 ### Requirement: CharmConfig maps config to environment variables
-The `CharmConfig.to_env_vars()` method SHALL read the four new configuration options from Juju config, convert booleans to lowercase string representations (`"true"` or `"false"`), and map them to their corresponding environment variables:
-- `postgresql_disable_server_side_cursors` -> `AUTHENTIK_POSTGRESQL__DISABLE_SERVER_SIDE_CURSORS`
-- `postgresql_conn_health_checks` -> `AUTHENTIK_POSTGRESQL__CONN_HEALTH_CHECKS`
-- `postgresql_conn_max_age` -> `AUTHENTIK_POSTGRESQL__CONN_MAX_AGE`
-- `consumer_listen_timeout` -> `AUTHENTIK_WORKER__CONSUMER_LISTEN_TIMEOUT`
+`CharmConfig.to_env_vars()` SHALL convert `postgresql_disable_server_side_cursors`, `postgresql_conn_health_checks`, `postgresql_conn_max_age`, and `consumer_listen_timeout` to lowercase stringified values mapped to `AUTHENTIK_POSTGRESQL__DISABLE_SERVER_SIDE_CURSORS`, `AUTHENTIK_POSTGRESQL__CONN_HEALTH_CHECKS`, `AUTHENTIK_POSTGRESQL__CONN_MAX_AGE`, and `AUTHENTIK_WORKER__CONSUMER_LISTEN_TIMEOUT`.
 
 #### Scenario: Custom connection pool and timeout config mapped
 - **WHEN** Juju config has `postgresql_disable_server_side_cursors = true`, `postgresql_conn_health_checks = true`, `postgresql_conn_max_age = 10`, `consumer_listen_timeout = 5`

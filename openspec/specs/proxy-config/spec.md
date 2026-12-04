@@ -1,7 +1,8 @@
 # proxy-config Specification
 
 ## Purpose
-TBD - created by archiving change authentik-worker-structural-alignment. Update Purpose after archive.
+
+Defines the `ProxyConfig` configuration helper for reading Juju model HTTP/HTTPS/no-proxy settings and mapping them to workload environment variables.
 ## Requirements
 ### Requirement: CharmConfig exposes proxy environment variables
 The `CharmConfig.to_env_vars()` method SHALL include `HTTP_PROXY`, `HTTPS_PROXY`, and `NO_PROXY` in the returned env vars dict, sourced from charm config keys `http_proxy`, `https_proxy`, and `no_proxy` respectively. If a config key is absent or None, the corresponding env var SHALL be omitted (not set to an empty string).
