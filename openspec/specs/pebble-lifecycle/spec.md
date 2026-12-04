@@ -1,7 +1,8 @@
 # pebble-lifecycle Specification
 
 ## Purpose
-TBD - created by archiving change authentik-worker-structural-alignment. Update Purpose after archive.
+
+Defines the Pebble layer rendering and service reconciliation lifecycle for the Authentik Worker workload container.
 ## Requirements
 ### Requirement: Pebble layer uses startup disabled
 The Pebble layer in `PebbleService` SHALL set `"startup": "disabled"` for the worker service so that the service is not started automatically when the layer is applied. The `plan()` method is responsible for starting the service.
