@@ -1,7 +1,8 @@
 # database-config-dataclass Specification
 
 ## Purpose
-TBD - created by archiving change authentik-worker-structural-alignment. Update Purpose after archive.
+
+Defines the `DatabaseConfig` dataclass used by the Authentik Worker charm to represent PostgreSQL connection settings obtained from the `authentik-cluster` integration.
 ## Requirements
 ### Requirement: DatabaseConfig is a frozen dataclass
 `DatabaseConfig` in `src/integrations.py` SHALL be a `@dataclass(frozen=True, slots=True)` with fields: `host: str = ""`, `port: str = ""`, `user: str = ""`, `password: str = ""`, `name: str = ""`. The class replaces the former `DatabaseIntegration` class.

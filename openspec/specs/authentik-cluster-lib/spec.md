@@ -1,7 +1,8 @@
 # authentik-cluster-lib Specification
 
 ## Purpose
-TBD - created by archiving change authentik-worker-core-fixes. Update Purpose after archive.
+
+Defines the `authentik-cluster` library contract consumed by the Authentik Worker charm to retrieve shared secret keys, database configuration, and server version from the Authentik Server charm.
 ## Requirements
 ### Requirement: AuthentikClusterRequirerEvents exposes a ready event
 `AuthentikClusterRequirerEvents` SHALL define a single `ready` event sourced from

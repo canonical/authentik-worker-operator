@@ -1,7 +1,8 @@
 # workload-service Specification
 
 ## Purpose
-TBD - created by archiving change authentik-worker-structural-alignment. Update Purpose after archive.
+
+Defines the `WorkloadService` abstraction for managing the Authentik Worker container ports, version reporting, and runtime checks.
 ## Requirements
 ### Requirement: WorkloadService reports workload version
 The `WorkloadService` class in `src/services.py` SHALL expose a `version` property that returns the workload version string obtained by running `ak version` via Pebble exec. If the command fails for any reason, an empty string SHALL be returned.

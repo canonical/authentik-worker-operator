@@ -1,7 +1,8 @@
 # collect-status-logic Specification
 
 ## Purpose
-TBD - created by archiving change authentik-worker-core-fixes. Update Purpose after archive.
+
+Defines the `collect_status` priority and status-reporting rules for the Authentik Worker charm across container readiness, cluster integration, and workload service health.
 ## Requirements
 ### Requirement: collect_status uses status accumulation without early returns
 `_on_collect_status` in `charm.py` SHALL add all relevant statuses via `event.add_status()`
